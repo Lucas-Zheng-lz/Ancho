@@ -1,8 +1,67 @@
+@font-face {
+  font-family: "Balatro";
+  src: url("./fonts/balatro.otf") format("opentype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+
+@keyframes snow {
+    to {
+        background-position: 0 0, 0 90px, 25px 100px, 0 0;
+    }
+}
+
 body {
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     height: 100vh;
-    background-image: linear-gradient(40deg, #11676b 0%, #e8e6d8 100%);
+    margin: 0;
+    padding: 0;
+    background-image: url("https://www.transparenttextures.com/patterns/always-grey.png"),
+                    radial-gradient(circle, white 2px, transparent 3px),
+                    radial-gradient(circle, white 1px, transparent 2px),
+                    linear-gradient(0deg, #101533 0%, #d1d4e7 100%);
+    background-size: auto, 90px 90px, 50px 50px, 100% 100%;
+    font-family:'Balatro', 'Franklin Gothic Medium', Arial, sans-serif;
+    animation: snow 15s linear infinite;
+}
+
+
+audio {
+    width: 400px;
+    height: 44px;
+    border: 10px #101533 solid;
+    border-radius: 10px;
+    background-color: #d1d4e7;
+}
+
+#audioplayer {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    align-items: center;
+    gap: 6px;
+    background-color: #e8f6f6;
+    border: 3px #e8f6f6 solid;
+    border-radius: 5px;
+    width: 500px;
+    height: 400px;
+    padding: 5px;
+    background-image: url("https://www.transparenttextures.com/patterns/blizzard.png");
+}
+
+img {
+    box-sizing: border-box;
+    width: 250px;
+    height: auto;
+    border:3px #95b9b9 solid;
+}
+
+h1 {
+    margin: 4px
 }

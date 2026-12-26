@@ -6,9 +6,13 @@
     <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-    <input type="file" id="file" accept="audio/*">
-    <audio id="audio" controls></audio>
-    <canvas id="canvas" width="1200" height="400"></canvas>
+    <div id="audioplayer">
+        <h1>Listen in!</h1>
+        <input type="file" id="file" accept="audio/*">
+        <audio id="audio" src="./Song/Porter Robinson - Everything Goes On - Copy.mp3" controls></audio>
+        <img src="./Img/Everything_Goes_On_single_cover.jpg" alt="Everything Goes On Cover Image">
+    </div>
+    <canvas id="canvas" width="1900" height="800"></canvas>
 
     <script>
         const file = document.getElementById("file"); // file uploader
@@ -46,21 +50,18 @@
             audioCtx.resume();
         };
 
-        function draw() { // define a function called 'draw'
-            analyzer.getByteTimeDomainData(data);
+        function createWave(line, color, lineWidth, yOffset = 0) { // define a function called 'draw'
 
-            ctx.clearRect(0, 0, canvas.width, canvas.height); // clear any other rectangles
-
-            ctx.lineWidth = 3;
-            ctx.strokeStyle = "#6ca1b6";
+            ctx.lineWidth = lineWidth;
+            ctx.strokeStyle = color;
             ctx.beginPath();
 
             const sliceWidth = canvas.width / data.length; // define a bar width
             let x = 0;
 
             for (let i = 0; i < data.length; i++) { // loop through all frequencies in our data
-                const v = (data[i] / 128);
-                const y = ((v * canvas.height) / 2);
+                const v = ((data[i] / 128) - 1) * line + 1;
+                const y = ((v * canvas.height) / 2 + yOffset);
 
                 if (i === 0) {
                     ctx.moveTo(x, y);
@@ -71,11 +72,26 @@
                 x += sliceWidth;
             }
 
-            ctx.lineTo(canvas.width, canvas.height / 2);
+            ctx.lineTo(canvas.width, canvas.height / 2 + yOffset);
             ctx.stroke();
+        };
+
+
+        function draw() { // define a function called 'draw'
+            analyzer.getByteTimeDomainData(data);
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height); // clear any other rectangles
+
+            createWave(3.1, "#151a3a", 15, -320)
+
+            createWave(2, "#b77c74", 10, -120)
+
+            createWave(2.6, "#d5ab9d", 8, 100)
+
+            createWave(1.1, "#ab9b9b", 15, 320)
 
             requestAnimationFrame(draw);
-        };
+        }
 
     </script>
 </body>
